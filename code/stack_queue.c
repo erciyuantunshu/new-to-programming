@@ -6,7 +6,7 @@
 // 定义栈结构
 typedef struct {
     int data[Stack_MAX_SIZE];
-    int top; // 栈顶指针
+    int top; // 栈顶索引
 } Stack;
 
 
@@ -15,8 +15,8 @@ typedef struct {
 // 定义队列结构
 typedef struct {
     int data[Queue_MAX_SIZE];
-    int front; // 队头指针
-    int rear; // 队尾指针
+    int front; // 队头索引
+    int rear; // 队尾索引
 } Queue;
 
 

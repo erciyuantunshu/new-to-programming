@@ -36,6 +36,7 @@ int main()
     }
 
     //输出部分
+    Node *tail=head;
     Node *p=head->next;          //跳过头结点
     while (p)
     {
