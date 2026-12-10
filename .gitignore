@@ -1,0 +1,11 @@
+﻿# 忽略 Visual Studio 的缓存和生成文件
+.vs/
+x64/
+Debug/
+Release/
+*.sln
+*.user
+*.obj
+*.pdb
+*.ilk
+*.ipch
