@@ -140,12 +140,12 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="AILogic.c" />
-    <ClCompile Include="config.c" />
-    <ClCompile Include="Game_engine.c" />
-    <ClCompile Include="main.c" />
-    <ClCompile Include="RuleSystem.c" />
-    <ClCompile Include="UI.c" />
+    <ClCompile Include="AILogic.cpp" />
+    <ClCompile Include="config.cpp" />
+    <ClCompile Include="Game_engine.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="RuleSystem.cpp" />
+    <ClCompile Include="UI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AILogic.h" />
