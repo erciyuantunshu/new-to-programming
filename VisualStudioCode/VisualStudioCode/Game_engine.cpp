@@ -6,14 +6,29 @@
 
 void InitGame(GameEngine* engine)//初始化游戏
 {
-	srand((unsigned int)time(NULL));//随机种子
-	int i = 0;
-	//玩家初始化
 	
-	for (i = 0;i < TOTAL_PLAYERS;i++)
+	//玩家初始化
+	for (int i = 0;i < TOTAL_PLAYERS;i++)
 	{
 		engine->players[i].id = i;		//分配id
 		engine->players[i].hp = MAX_HP;	//设置初始血量
+
+		//初始化审判池
+		engine->players[i].judgmentCount = 3;
+		engine->players[i].judgmentPool[0] = SUCCUBUS;
+		engine->players[i].judgmentPool[1] = SUCCUBUS;
+		engine->players[i].judgmentPool[2] = DEMON;
+
+		for (int j = engine->players[i].judgmentCount - 1;j > 0;j--)
+		{
+			int k = rand() % (j + 1);
+			JudgmentType temp = engine->players[i].judgmentPool[j];
+			engine->players[i].judgmentPool[j] = engine->players[i].judgmentPool[k];
+			engine->players[i].judgmentPool[k] = temp;
+		}
+
+
+		//区分人机与真人
 		if (engine->players[i].id == 0)		
 		{
 			engine->players[i].isAI = 0;		//真人编号为0
@@ -24,9 +39,11 @@ void InitGame(GameEngine* engine)//初始化游戏
 		}
 	}
 
+
 	//UI初始化
 
 }
+
 
 void StartNewRound(GameEngine* engine)	//开启下一回合
 {
@@ -64,6 +81,7 @@ void StartNewRound(GameEngine* engine)	//开启下一回合
 	//定主题花色
 	engine->themeSuit = (Suit)(rand() % 3 + 1);
 
+
 	//发牌,4个玩家，一个人三张手牌
 	int cardIndex = 0;		//专门记录牌堆发到哪了
 	for (int i=0;i<TOTAL_PLAYERS;i++)
@@ -80,4 +98,27 @@ void StartNewRound(GameEngine* engine)	//开启下一回合
 		}
 	}
 
+}
+
+int GetAlivePlayerCount(GameEngine* engine)		//获取存活玩家数量
+{
+	int count = 0;
+	for (int i = 0;i < TOTAL_PLAYERS;i++)
+	{
+		if (engine->players[i].hp > 0)
+		{
+			count++;
+		}
+	}
+	return count;
+}
+
+
+void NextTurn(GameEngine* engine)		//将索引换到下一个活着的人
+{
+	//循环寻找下一个或者的玩家
+	do {
+		//索引+1，如果超过3就归零
+		engine->currentPlayerIndex = (engine->currentPlayerIndex + 1) % TOTAL_PLAYERS;
+	} while (engine->players[engine->currentPlayerIndex].hp <= 0);//如果这个人死了，就索引+1，继续找下一个活着的玩家
 }

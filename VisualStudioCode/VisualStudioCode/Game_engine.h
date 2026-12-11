@@ -15,6 +15,6 @@ typedef struct GameEngine		//定义游戏引擎结构体
 void InitGame(GameEngine* engine);		//初始化游戏
 void StartNewRound(GameEngine* engine);		//开始下一回合
 int GetAlivePlayerCount(GameEngine* engine);	//获取存货玩家数目
-void NextTurn(GameEngine* engine);		//开启下一轮游戏
+void NextTurn(GameEngine* engine);		//轮到下一个人
 
 #endif 

@@ -8,11 +8,12 @@
 #define TOTAL_PLAYERS 4  //玩家数量
 #define DECK_SIZE 12   //牌堆:三种花色，每种花色4张
 
-typedef enum
+typedef enum Suit
+					//定义花色对应的数字
 {
-	FLOWER_1 = 1,	//定义花色对应的数字
-	FLOWER_2 = 2,
-	FLOWER_3 = 3
+	FLOWER_1 = 1,	//村民
+	FLOWER_2 = 2,	//绵羊
+	FLOWER_3 = 3	//骑士
 }Suit;
 
 typedef enum
