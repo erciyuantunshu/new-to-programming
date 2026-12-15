@@ -19,7 +19,7 @@ void InitGame(GameEngine* engine)//初始化游戏
 		engine->players[i].judgmentPool[1] = SUCCUBUS;
 		engine->players[i].judgmentPool[2] = DEMON;
 
-		for (int j = engine->players[i].judgmentCount - 1;j > 0;j--)
+		for (int j = engine->players[i].judgmentCount - 1;j > 0;j--)//打乱牌堆
 		{
 			int k = rand() % (j + 1);
 			JudgmentType temp = engine->players[i].judgmentPool[j];
@@ -98,6 +98,11 @@ void StartNewRound(GameEngine* engine)	//开启下一回合
 		}
 	}
 
+	//初始出牌玩家id
+	do
+	{
+		engine->currentPlayerIndex = rand() % TOTAL_PLAYERS;
+	} while (engine->players[engine->currentPlayerIndex].hp <= 0);
 }
 
 int GetAlivePlayerCount(GameEngine* engine)		//获取存活玩家数量

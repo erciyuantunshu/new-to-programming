@@ -8,7 +8,7 @@ int GetPlayerChoice(Player* player) //读取玩家选择出的牌的序号
 	PrintLogFormat("\n你的手牌是： ");
 	for (int j = 0;j < player->handCount;j++)
 	{
-		PrintLogFormat("%d: [花色 %d] ", j + 1, (int)player->hand[j].suit);
+		PrintLogFormat(" [花色 %d] ",(int)player->hand[j].suit);
 	}
 	PrintLog("\n");
 	
@@ -27,7 +27,7 @@ int AskToOpen(int targetPlayerId)//传入上家的ID，1是开牌，0是跳过
 	int choice = 0;
 	while (choice != 1 && choice != 2)
 	{
-		PrintLogFormat("玩家%d已出牌。是否开牌？(1:开牌，2:跳过)", targetPlayerId);
+		PrintLogFormat("玩家%d已出牌。是否开牌？(1:开牌，2:跳过)", targetPlayerId+1);
 		scanf_s("%d", &choice);
 	}
 	return choice == 1;
@@ -49,23 +49,29 @@ int AskToRestart()
 int GetJudgementChoice(Player* player)		//获取审判牌的序号
 {
 	int choice = 0;
-	while (choice != 1 && choice != 2 && choice != 3) {
+	
 		PrintLogFormat("审判开始,请做出你的选择：\n");
 		if (player->judgmentCount == 3) {
-			PrintLogFormat("输入1，2或3： ");
-			scanf_s("%d", &choice);
+			while (choice != 1 && choice != 2 && choice != 3)
+			{
+				PrintLogFormat("输入1，2或3： ");
+				scanf_s("%d", &choice);
+			}
+			
 		}
 		else if (player->judgmentCount == 2)
 		{
-			PrintLogFormat("输入1或2： ");
-			scanf_s("%d", &choice);
+			while (choice != 1 && choice != 2) {
+				PrintLogFormat("输入1或2： ");
+				scanf_s("%d", &choice);
+			}
 		}
 		else
 		{
 			PrintLogFormat("---审判之时已到---\n");
 			choice = 1;
 		}
-	}
+	
 	return choice - 1;
 }
 
